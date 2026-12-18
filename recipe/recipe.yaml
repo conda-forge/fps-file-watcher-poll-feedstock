@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "0.2.2"
+  version: "0.2.3"
 
 package:
   name: fps-file-watcher-poll
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/f/fps-file-watcher-poll/fps_file_watcher_poll-${{ version }}.tar.gz
-  sha256: ce1c0ed666235a7439bf849ec28872752091cb5197a1007ed967aae383489321
+  sha256: ac5654cf67d6856acbacb39b4bc94f14ff8c21fe11d3ba72083c6c4c910eb7eb
 
 build:
   number: 0
@@ -28,7 +28,7 @@ requirements:
     - anychange >=0.2.0
     - anyio
     - fps
-    - jupyverse-api >=0.15.0,<0.16.0
+    - jupyverse-api >=0.15.0,<0.17.0
     - jupyverse-file-watcher >=0.1.0,<0.2.0
 
 tests:
@@ -36,7 +36,9 @@ tests:
       imports:
         - fps_file_watcher_poll
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
 
 about:
   summary: An FPS plugin for the file watcher API
